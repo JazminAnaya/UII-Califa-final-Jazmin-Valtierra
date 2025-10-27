@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block titulo %}Eliminar Película | CinePolis Jazmin Valtierra{% endblock %}
+
+{% block contenido %}
+<h2>¿Estás seguro de que quieres borrar "{{ pelicula.titulo }}"?</h2>
+<p>Esta acción no se puede deshacer y se eliminarán todas las funciones asociadas.</p>
+<form method="post">
+    {% csrf_token %}
+    <div class="actions">
+        <button type="submit" class="btn btn-danger">Sí, Borrar</button>
+        <a href="{% url 'app_pelicula_funcion:detalle_pelicula' pelicula.id_pelicula %}" class="btn">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block titulo %}Cartelera | CinePolis Jazmin Valtierra{% endblock %}
+
+{% block contenido %}
+<div class="page-header">
+    <h2>Cartelera de Películas</h2>
+    <a href="{% url 'app_pelicula_funcion:crear_pelicula' %}" class="btn btn-primary">+ Agregar Película</a>
+</div>
+
+<ul class="movie-grid">
+    {% for pelicula in peliculas %}
+    <li class="movie-card">
+        <a href="{% url 'app_pelicula_funcion:detalle_pelicula' pelicula.id_pelicula %}">
+            {% if pelicula.imagen_pelicula %}
+                <img src="{{ pelicula.imagen_pelicula.url }}" alt="Poster de {{ pelicula.titulo }}" class="movie-img">
+            {% else %}
+                <div class="movie-placeholder">🎞️</div>
+            {% endif %}
+            <h3>{{ pelicula.titulo }}</h3>
+            <p class="movie-genre">{{ pelicula.genero }}</p>
+            <p class="movie-duration">{{ pelicula.duracion }} • {{ pelicula.get_clasificacion_display }}</p>
+        </a>
+    </li>
+    {% empty %}
+    <li class="no-movies">No hay películas en cartelera.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

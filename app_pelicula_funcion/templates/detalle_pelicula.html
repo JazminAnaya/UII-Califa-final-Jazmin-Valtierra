@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ pelicula.titulo }} | CinePolis Jazmin Valtierra{% endblock %}
+
+{% block contenido %}
+<article class="movie-detail">
+    <div class="movie-banner">
+        {% if pelicula.imagen_pelicula %}
+            <img src="{{ pelicula.imagen_pelicula.url }}" alt="Poster de {{ pelicula.titulo }}" class="detail-photo">
+        {% else %}
+            <div class="detail-placeholder">🎬</div>
+        {% endif %}
+        <div class="movie-info">
+            <h1>{{ pelicula.titulo }}</h1>
+            <h3>{{ pelicula.genero }} • {{ pelicula.duracion }} • {{ pelicula.get_clasificacion_display }}</h3>
+            <p class="movie-synopsis">{{ pelicula.sinopsis }}</p>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'app_pelicula_funcion:editar_pelicula' pelicula.id_pelicula %}" class="btn btn-secondary">✏️ Editar</a>
+        <a href="{% url 'app_pelicula_funcion:borrar_pelicula' pelicula.id_pelicula %}" class="btn btn-danger">🗑️ Borrar</a>
+    </div>
+
+    <section class="functions-section">
+        <h2>Funciones Disponibles</h2>
+        {% if pelicula.funciones.all %}
+        <ul class="function-list">
+            {% for funcion in pelicula.funciones.all %}
+            <li>
+                <strong>Sala {{ funcion.id_sala }}</strong> - 
+                {{ funcion.fecha_hora|date:"d/m/Y H:i" }} - 
+                ${{ funcion.precio_boleto }} - 
+                {{ funcion.get_idioma_display }}
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-message">No hay funciones disponibles para esta película.</p>
+        {% endif %}
+    </section>
+</article>
+{% endblock %}
